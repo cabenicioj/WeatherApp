@@ -114,15 +114,15 @@ public class VentanaPrincipal extends JFrame implements Observer {
     //ESTE METODO SE EJECUTA SOLO CUANDO EL MODELO AVISA QUE HAY CAMBIOS
     @Override
     public void update(Observable o, Object arg) {
-        // 1. Actualizamos el texto de arriba con la temperatura del clima actual
+        // actualiza texto de arriba con la temperatura del clima actual
         if (model.getClimaActual() != null) {
             lblTemperaturaActual.setText("Temperatura Actual: " + model.getClimaActual().getTemperaturaActual() + " °C");
         }
 
-        // 2. Limpiamos la lista visual para que no se dupliquen los datos
+        // limpia la lista visual para que no se dupliquen los datos
         modeloLista.clear();
 
-        // 3. Acá va tu for! Recorremos el historial y agregamos cada clima a la lista visual
+        // recorre el historial y agregamos cada clima a la lista visual
         for (Clima c : model.getHistorial()) {
             modeloLista.addElement(c);
         }
